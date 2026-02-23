@@ -17,6 +17,7 @@ import aiohttp
 
 #TOKEN = getenv("BOT_TOKEN")
 TOKEN=getenv('BOT_TOKEN')
+DOMAIN=getenv('DOMAIN')
 
 
 dp = Dispatcher()
@@ -55,7 +56,7 @@ async def handle_url(message: Message, state: FSMContext) -> None:
                     print(data)
                     short_code = data.get("short_code")
                     await message.answer(
-                        f"Qisqa kod: {short_code}\nQisqa havola:\nhttp://172.15.154.208:8080/redirect/{short_code}"
+                        f"Qisqa kod: {short_code}\nQisqa havola:\n{DOMAIN}/redirect/{short_code}"
                     )
                 else:
                     await message.answer(" Xatolik yuz berdi!")
